@@ -1,0 +1,15 @@
+dataset: yelp2018
+data_path: '/home/guan/dataset/rec/'
+MAX_ITEM_LIST_LENGTH: 100
+USER_ID_FIELD: user_id
+ITEM_ID_FIELD: item_id
+TIME_FIELD: timestamp
+RATING_FIELD: rating
+item_title: item_name
+load_col:
+    user: [user_id, user_review_count, elite, fans] #token_seq is not supported
+    item: [item_id, item_name, city, state, postal_code, categories]
+    inter: [user_id, item_id, rating, timestamp]
+
+user_inter_num_interval: "[5,inf)"
+item_inter_num_interval: "[5,inf)"

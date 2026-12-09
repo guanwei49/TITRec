@@ -1,0 +1,37 @@
+gpu_id: 7
+log_wandb: False
+
+# MODEL settings
+hidden_size: 64                 # (int) Number of features in the hidden state.
+num_layers: 2                   # (int) Number of GMamba layers.
+dropout_prob: 0.2               # (float) Dropout rate.
+loss_type: 'CE'                 # (str) Type of loss function. Range in ['BPR', 'CE'].
+d_state: 32                     # (int) SSM state expansion factor
+d_conv: 4                       # (int) Local convolution width
+expand: 2                       # (int) Block expansion factor
+agg_num_heads: 4                 # (int) number of heads in aggregation layer
+time_feature_timezone_offset_hours: 0  # (float) local timezone offset for calendar features; 0 uses UTC
+# Choose any non-empty subset of: semantic, collaborative, rating, calendar_time
+input_streams: ['semantic', 'collaborative', 'rating', 'calendar_time']
+use_prediction_time_context: True  # Controls whether target time is fused into the user representation.
+
+item_sem_embedding_model_path:  "/home/guan/LLM_model/embedding_model/bge-base-en-v1.5"
+k: 4               # the number of items for considering after a seq
+lambda: 1    # (float) Control the weight decay of index positions, the greater the lambda_weight, the more severe the weight decay
+
+# training settings
+epochs: 200
+train_batch_size: 1024
+learner: adamw
+learning_rate: 5e-4
+eval_step: 1
+stopping_step: 3
+weight_decay: 0
+#训练过程中每个正样本对应的负样本数量
+train_neg_sample_args: ~
+
+# evalution settings
+metrics: ['Hit', 'NDCG', 'MRR']
+valid_metric: NDCG@10
+eval_batch_size: 1024
+topk: [10]
